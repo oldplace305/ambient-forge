@@ -1,6 +1,7 @@
 import { create } from 'zustand';
+import { subscribeWithSelector } from 'zustand/middleware';
 
-const useAppStore = create((set, get) => ({
+const useAppStore = create(subscribeWithSelector((set, get) => ({
   // 起動状態
   started: false,
   setStarted: (v) => set({ started: v }),
@@ -90,6 +91,6 @@ const useAppStore = create((set, get) => ({
     return { rapidTouches: s.rapidTouches + 1, rapidTimer: timer };
   }),
   resetRapidTouches: () => set({ rapidTouches: 0 }),
-}));
+})));
 
 export default useAppStore;
